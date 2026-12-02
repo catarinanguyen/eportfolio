@@ -43,35 +43,34 @@ document.querySelectorAll('.reveal').forEach(el => rev.observe(el));
 const smile = document.getElementById('smile');
 if (smile) {
   const NS = 'http://www.w3.org/2000/svg';
-  const upper = smile.querySelector('#upper'), lower = smile.querySelector('#lower');
-  const topY = x => { const t = (x - 50) / 200; return (1 - t) ** 2 * 85 + 2 * t * (1 - t) * 64 + t * t * 85; };
-  const botY = x => { const t = (x - 50) / 200; return (1 - t) ** 2 * 85 + 2 * t * (1 - t) * 150 + t * t * 85; };
-  const U = { w: [17, 20, 23, 27, 27, 23, 20, 17], rot: [-5, 3, -4, 2, -1, 4, -3, 5], dh: [-3, 3, -2, 1, 3, -3, 2, -4], c: ['#E6D7B4', '#EEE1C3', '#F1E5CB', '#F4EAD4', '#F2E7CF', '#EFE3C6', '#EADBBB', '#E3D2AD'], off: [1, -1.5, 1, 0, -1, 1.5, -1, 1] };
-  const L = { w: [18, 19, 21, 21, 19, 18], rot: [3, -3, 2, -2, 4, -2], c: ['#E3D3B0', '#EADCBE', '#EEE2C8', '#ECDFC3', '#E8D9BA', '#E1CFAA'] };
-  const mk = (g) => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('rx', 5); g.appendChild(r); return r; };
-  const ut = U.w.map(() => mk(upper)), lt = L.w.map(() => mk(lower));
+  const upper = smile.querySelector('#upper');
+  const topY = x => { const t = (x - 40) / 220; return (1 - t) ** 2 * 72 + 2 * t * (1 - t) * 108 + t * t * 72; };
+  const U = {
+    w:   [15, 18, 21, 23, 27, 27, 23, 21, 18, 15],
+    h:   [26, 30, 37, 34, 40, 40, 34, 37, 30, 26],
+    rot: [-4, 3, -5, 2, -2, 3, -2, 4, -3, 4],
+    dh:  [-2, 2, -3, 3, 2, -3, 2, -2, 3, -2],
+    dy:  [1, -1, 1.5, -1, 0, 1, -1.5, 1, -1, 1],
+    c:   ['#E9DCC0', '#EFE4CB', '#F1E6CE', '#F4EBD7', '#F6EEDC', '#F5ECD9', '#F2E8D2', '#F0E4CA', '#ECDFC2', '#E6D8B9']
+  };
+  const tooth = () => { const p = document.createElementNS(NS, 'path'); p.setAttribute('stroke', 'rgba(120,90,80,.18)'); p.setAttribute('stroke-width', '.8'); upper.appendChild(p); return p; };
+  const ut = U.w.map(tooth);
+  const shape = (x, y, w, h) => { const r = Math.min(8, w / 2.4); return `M${x} ${y} h${w} v${h - r} q0 ${r} ${-r} ${r} h${-(w - 2 * r)} q${-r} 0 ${-r} ${-r} Z`; };
   const mix = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)); const A = p(a), B = p(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')'; };
   const draw = v => {
-    const t = v / 100, bulk = Math.max(0, (t - .72) / .28);
-    let x = 150 - U.w.reduce((a, b) => a + b, 0) / 2 * (1 + .1 * bulk);
-    ut.forEach((r, i) => {
-      const w = (t < .5 ? U.w[i] : U.w[i] + (24 - U.w[i]) * (t - .5) * 2 * .9) * (1 + .1 * bulk);
-      const cx = x + w / 2, h = (i === 0 || i === 7 ? 25 : i === 1 || i === 6 ? 29 : 33) + U.dh[i] * (1 - t) + 7 * bulk;
-      const y = topY(cx) - 6 + U.off[i] * (1 - t);
-      r.setAttribute('x', x + .8); r.setAttribute('y', y); r.setAttribute('width', w - 1.6); r.setAttribute('height', h);
-      r.setAttribute('transform', `rotate(${U.rot[i] * (1 - t)} ${cx} ${y + h / 2})`);
-      r.setAttribute('fill', mix(U.c[i], '#FFFFFF', Math.min(1, t * 1.15)));
+    const t = v / 100, bulk = Math.max(0, (t - .72) / .28), even = Math.min(1, t * 1.3);
+    const ws = U.w.map(w => (w + (21 - w) * even * .55) * (1 + .06 * bulk));
+    let x = 150 - ws.reduce((a, b) => a + b, 0) / 2;
+    ut.forEach((p, i) => {
+      const w = ws[i], cx = x + w / 2;
+      const h = U.h[i] + U.dh[i] * (1 - t) + (36 - U.h[i]) * even * .5 + 8 * bulk;
+      const y = topY(cx) - 4 + U.dy[i] * (1 - t);
+      p.setAttribute('d', shape(x + .7, y, w - 1.4, h));
+      p.setAttribute('transform', `rotate(${U.rot[i] * (1 - t)} ${cx} ${y + h / 2})`);
+      p.setAttribute('fill', t < .85 ? mix(U.c[i], '#FFFFFF', Math.min(1, t * 1.2)) : mix('#FFFFFF', '#F4FAFF', bulk));
       x += w;
     });
-    let lx = 150 - L.w.reduce((a, b) => a + b, 0) / 2;
-    lt.forEach((r, i) => {
-      const w = L.w[i], cx = lx + w / 2, h = 22 + 5 * bulk, y = botY(cx) - h + 6;
-      r.setAttribute('x', lx + .8); r.setAttribute('y', y); r.setAttribute('width', w - 1.6); r.setAttribute('height', h);
-      r.setAttribute('transform', `rotate(${L.rot[i] * (1 - t)} ${cx} ${y + h / 2})`);
-      r.setAttribute('fill', mix(L.c[i], '#FFFFFF', Math.min(1, t * 1.15)));
-      lx += w;
-    });
-    smile.querySelector('#teethglow').setAttribute('stdDeviation', (t * 3.2).toFixed(2));
+    smile.querySelector('#teethglow').setAttribute('stdDeviation', (t * 2.6).toFixed(2));
     smile.querySelector('#sparkles').style.opacity = Math.max(0, (t - .55) / .45);
     const lv = LEVELS.find(l => v <= l.max), ro = document.getElementById('readout');
     ro.querySelector('.lvl').textContent = lv.name; ro.querySelector('p').innerHTML = lv.text; ro.querySelector('.cite').textContent = lv.cite;

@@ -92,7 +92,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .lab .eyebrow{color:var(--cherry)}
 .lab p.intro{color:#CFC8BE;font-size:16px}
 .mirror{position:relative;background:radial-gradient(circle at 50% 40%,#FBEFEA,#E9D6CF);border-radius:50%;aspect-ratio:1;max-width:420px;width:100%;justify-self:center;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px #3E4536,0 0 0 16px #6D7660,0 30px 60px rgba(0,0,0,.4)}
-.mirror svg{width:78%}
+.mirror svg{width:84%}
 .mirror .glare{position:absolute;inset:0;border-radius:50%;background:linear-gradient(130deg,rgba(255,255,255,.55),transparent 40%);pointer-events:none}
 .slider-row{margin:26px 0 14px}
 .slider-row label{display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#CFC8BE;margin-bottom:10px}
