@@ -341,3 +341,29 @@ dialog.zoom::backdrop{background:rgba(24,28,21,.9)}
 dialog.zoom img{width:auto;max-width:none;height:auto;min-width:100%;cursor:grab}
 dialog.zoom[open]{overflow:auto}
 @media (max-width:760px){.mpcgrid{grid-template-columns:1fr}.mpc h2{font-size:30px}dialog.zoom img{min-width:220%}}
+
+/* ---------- light artifacts (replaces dark light table) ---------- */
+.lighttable{background:linear-gradient(160deg,var(--paper),#F4E8E4 55%,#EEF1E8);border:1px solid var(--line);color:var(--ink)}
+.lighttable:before{display:none}
+.film{background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 26px rgba(70,64,52,.06)}
+.film:hover{background:var(--paper);box-shadow:0 18px 36px rgba(70,64,52,.12)}
+.film .stack img,.xgrid img{filter:none;mix-blend-mode:normal;box-shadow:0 8px 22px rgba(70,64,52,.18);border:1px solid var(--line)}
+.film .eyebrow,.ctxrow .eyebrow{color:var(--rose-d)}
+.film p{color:var(--ink2)}
+.xgrid button{color:var(--ink2)}
+.xgrid button:hover img{box-shadow:0 14px 30px rgba(185,128,120,.3)}
+.ctxrow section{background:var(--paper);border:1px solid var(--line)}
+.ctxrow p{color:var(--ink2)}
+.ltbar .eyebrow{color:var(--sage-d)}
+.ltbar a{color:var(--ink);border-bottom-color:var(--rose)}
+.modal{background:rgba(247,241,238,.94)}
+.mside{color:var(--ink)}
+.mside .pgn{color:var(--muted)}
+.note{background:var(--paper);border:1px solid var(--line)}
+.note.on{background:#FBE6E7;border-color:var(--rose)}
+.note p{color:var(--ink2)}
+.note b i{color:#fff}
+.mnav button,.mclose{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.mnav button:hover,.mclose:hover{background:var(--champ)}
+.mpage{box-shadow:0 20px 50px rgba(70,64,52,.22);border:1px solid var(--line)}
+.nonote{color:var(--muted)}
