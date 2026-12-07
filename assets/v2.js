@@ -171,3 +171,11 @@ if (modal && window.DOC) {
   });
 }
 })();
+/* poster zoom */
+(() => {
+  const d = document.getElementById('zoom');
+  if (!d || !d.showModal) return;
+  document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => { d.showModal(); }));
+  d.querySelector('[data-close]').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+})();

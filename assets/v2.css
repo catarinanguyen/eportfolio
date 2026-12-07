@@ -326,3 +326,18 @@ html.calm #intro{display:none}
 .ba p{font-size:18px}
 @media (max-width:1000px){.side2{grid-template-columns:1fr}}
 @media (max-width:760px){.side2 .viewer{height:560px}}
+.posterbtn,.posterbig{position:relative;display:block;border:0;padding:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;box-shadow:0 20px 44px rgba(70,64,52,.2);transition:transform .3s}
+.posterbtn:hover,.posterbig:hover{transform:translateY(-4px)}
+.posterbtn img{width:100%;max-width:620px}
+.posterbtn span,.posterbig span{position:absolute;right:12px;bottom:12px;background:rgba(47,53,41,.85);color:#fff;font-size:12.5px;padding:6px 12px;border-radius:99px}
+.mpc{margin:0 0 90px}
+.mpc h2{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.1;margin-top:8px}
+.posterbig{width:100%;margin:24px 0 26px}.posterbig img{width:100%}
+.mpcgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.mcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px}
+.mcard p{font-size:15px;color:var(--ink2);margin-top:8px}.mcard b{color:var(--ink)}
+dialog.zoom{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh}
+dialog.zoom::backdrop{background:rgba(24,28,21,.9)}
+dialog.zoom img{width:auto;max-width:none;height:auto;min-width:100%;cursor:grab}
+dialog.zoom[open]{overflow:auto}
+@media (max-width:760px){.mpcgrid{grid-template-columns:1fr}.mpc h2{font-size:30px}dialog.zoom img{min-width:220%}}
